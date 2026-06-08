@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.generation.projeto_final_bloco_02.ProdutoRepository;
 import com.generation.projeto_final_bloco_02.model.Produto;
+import com.generation.projeto_final_bloco_02.repository.CategoriaRepository;
 
 import jakarta.validation.Valid;
 
@@ -27,6 +28,9 @@ public class ProdutoController {
 
 	@Autowired
 	private ProdutoRepository produtoRepository;
+	
+	@Autowired
+    private CategoriaRepository categoriaRepository;
 
 	// Listar todos os Produtos
 	@GetMapping
