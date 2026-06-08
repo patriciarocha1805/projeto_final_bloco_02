@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.server.ResponseStatusException;
 
 import com.generation.projeto_final_bloco_02.ProdutoRepository;
 import com.generation.projeto_final_bloco_02.model.Produto;
@@ -28,9 +29,9 @@ public class ProdutoController {
 
 	@Autowired
 	private ProdutoRepository produtoRepository;
-	
+
 	@Autowired
-    private CategoriaRepository categoriaRepository;
+	private CategoriaRepository categoriaRepository;
 
 	// Listar todos os Produtos
 	@GetMapping
@@ -48,15 +49,30 @@ public class ProdutoController {
 	// Cadastrar Produto
 	@PostMapping("/cadastrar")
 	public ResponseEntity<Produto> post(@Valid @RequestBody Produto produto) {
+
+		if (produto.getCategoria() == null || produto.getCategoria().getId() == null
+				|| !categoriaRepository.existsById(produto.getCategoria().getId())) {
+
+			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Categoria não existe ou não foi informada!");
+		}
+
+		produto.setId(null);
 		return ResponseEntity.status(HttpStatus.CREATED).body(produtoRepository.save(produto));
 	}
 
 	// Atualizar Produto
 	@PutMapping("/atualizar")
 	public ResponseEntity<Produto> put(@Valid @RequestBody Produto produto) {
+
+		if (produto.getCategoria() == null || produto.getCategoria().getId() == null
+				|| !categoriaRepository.existsById(produto.getCategoria().getId())) {
+
+			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Categoria não existe ou não foi informada!");
+		}
+
 		return produtoRepository.findById(produto.getId())
-				.map(resposta -> ResponseEntity.status(HttpStatus.OK).body(produtoRepository.save(produto)))
-				.orElse(ResponseEntity.status(HttpStatus.NOT_FOUND).build());
+				.map(resposta -> ResponseEntity.ok(produtoRepository.save(produto)))
+				.orElse(ResponseEntity.notFound().build());
 	}
 
 	// Deletar Produto

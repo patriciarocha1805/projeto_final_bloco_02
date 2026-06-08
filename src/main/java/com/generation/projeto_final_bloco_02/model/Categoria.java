@@ -24,7 +24,7 @@ public class Categoria {
 	private Long id;
 	
 	@NotBlank(message = "O Tipo é obrigatório!")
-	private String tipoCategoria;
+	private String Categoria;
 	
 	@NotBlank(message = "A Descrição do medicamento é  obrigatória!")
 	private String descricaoCategoria;
@@ -47,12 +47,12 @@ public class Categoria {
 		this.id = id;
 	}
 
-	public String getTipoCategoria() {
-		return tipoCategoria;
+	public String getCategoria() {
+		return Categoria;
 	}
 
 	public void setTipoCategoria(String tipoCategoria) {
-		this.tipoCategoria = tipoCategoria;
+		this.Categoria = tipoCategoria;
 	}
 
 	public String getDescricaoCategoria() {
