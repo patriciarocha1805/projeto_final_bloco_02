@@ -11,7 +11,7 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 
 @Entity 
-@Table(name = "tb_usuarios")
+@Table(name = "tb_categorias")
 
 public class Categoria {
 
